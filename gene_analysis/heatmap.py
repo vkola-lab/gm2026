@@ -58,7 +58,7 @@ for i in range(n_fold):
     annot_train_fold = []
     sample_train_fold = []
     
-    gene_train = rdata.conversion.convert(rdata.parser.parse_file(f'../data/splits/pcga1_dis_train{i}.rds'))
+    gene_train = rdata.conversion.convert(rdata.parser.parse_file(f'pcga1_dis_train{i}.rds'))
     df_gene_train = pd.DataFrame(np.array(gene_train), index = list(np.array(gene_train.dim_0)), columns = list(np.array(gene_train.dim_1)))
     df_gene_train.columns = ['-'.join(c.split('-')[:-1]) for c in df_gene_train.columns]
     gene_train_fold.append(df_gene_train)
@@ -68,7 +68,7 @@ for i in range(n_fold):
     annot_train_fold.append(df_annot)
     sample_train_fold += list(df_gene_train.columns)
     
-    gene_train = rdata.conversion.convert(rdata.parser.parse_file(f'../data/splits/pcga1_val_train{i}.rds'))
+    gene_train = rdata.conversion.convert(rdata.parser.parse_file(f'pcga1_val_train{i}.rds'))
     df_gene_train = pd.DataFrame(np.array(gene_train), index = list(np.array(gene_train.dim_0)), columns = list(np.array(gene_train.dim_1)))
     df_gene_train.columns = ['-'.join(c.split('-')[:-1]) for c in df_gene_train.columns]
     gene_train_fold.append(df_gene_train)
@@ -78,7 +78,7 @@ for i in range(n_fold):
     annot_train_fold.append(df_annot)
     sample_train_fold += list(df_gene_train.columns)
     
-    gene_train = rdata.conversion.convert(rdata.parser.parse_file(f'../data/splits/pcga2_train{i}_all.rds'))
+    gene_train = rdata.conversion.convert(rdata.parser.parse_file(f'pcga2_train{i}_all.rds'))
     df_gene_train = pd.DataFrame(np.array(gene_train), index = list(np.array(gene_train.dim_0)), columns = list(np.array(gene_train.dim_1)))
     df_gene_train_pcga2 = df_gene_train
     gene_train_fold.append(df_gene_train)
@@ -88,7 +88,7 @@ for i in range(n_fold):
     annot_train_fold.append(df_annot)
     sample_train_fold += list(df_gene_train.columns)
     
-    gene_train = rdata.conversion.convert(rdata.parser.parse_file(f'../data/splits/gse114489_train{i}.rds'))
+    gene_train = rdata.conversion.convert(rdata.parser.parse_file(f'gse114489_train{i}.rds'))
     df_gene_train = pd.DataFrame(np.array(gene_train), index = list(np.array(gene_train.dim_0)), columns = list(np.array(gene_train.dim_1)))
     gene_train_fold.append(df_gene_train)
     df_annot = df_annot_gse114489_all[['case_id', 'raw_grade', 'label', 'smoking_status', 'dataset']]
