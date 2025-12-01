@@ -11,25 +11,28 @@ library(glue)
 ##### load gene expression data #####
 #####################################
 
+# Note: gene data were obtained from corresponding papers.
+# Please refer to the "Availability of data and materials" section for more info.
+
 # PCA Dataset 1
-pcga1.dis<-readRDS(file="datadge_bx.rds")
-pcga1.val<-readRDS(file="datadge_bx_Aim2.rds")
+pcga1.dis = readRDS(file="datadge_bx.rds")
+pcga1.val = readRDS(file="datadge_bx_Aim2.rds")
 
 # PCA Dataset 2
-pcga2<-readRDS(file="PCGA2_datadge_bx.rds")
-rownames(pcga2)<-gsub("\\.\\d+$", "", rownames(pcga2))
-annot<-read.csv("../PCGA/pcga2_rna_seq.csv")
-annot<-annot[, c(2,4)]
-names(annot)<-c('individual_id','grade')
+pcga2 = readRDS(file="PCGA2_datadge_bx.rds")
+rownames(pcga2) = gsub("\\.\\d+$", "", rownames(pcga2))
+annot = read.csv("../PCGA/pcga2_rna_seq.csv")
+annot = annot[, c(2,4)]
+names(annot) = c('individual_id','grade')
 ids = intersect(colnames(pcga2$counts),annot$individual_id)
 pcga2 = pcga2[,ids]
 
 # Colorado SPORE
-annot<-readRDS(file="GSE114489_ExpressionSet_new.rds")
-annot<-annot[,pData(annot)$ffpeDX!="ND"]
-gse<-exprs(annot)
-rownames(gse)<-sub("_at$", "", rownames(gse))
-colnames(gse)<-sub("\\_.*", "", colnames(gse))
+annot = readRDS(file="GSE114489_ExpressionSet.rds")
+annot = annot[,pData(annot)$ffpeDX!="ND"]
+gse = exprs(annot)
+rownames(gse) = sub("_at$", "", rownames(gse))
+colnames(gse) = sub("\\_.*", "", colnames(gse))
 
 
 
@@ -38,14 +41,14 @@ colnames(gse)<-sub("\\_.*", "", colnames(gse))
 #######################################
 
 # PCA Dataset 1
-pcga1.dis.annot = readRDS(file="data/annotation/PCA1_discovery.rds")
-pcga1.val.annot = readRDS(file="data/annotation/PCA1_validation.rds")
+pcga1.dis.annot = readRDS(file="reg_annot/PCA1_discovery.rds")
+pcga1.val.annot = readRDS(file="reg_annot/PCA1_validation.rds")
 
 # PCA Dataset 2
-pcga2.annot = readRDS(file="data/annotation/PCA2.rds")
+pcga2.annot = readRDS(file="reg_annot/PCA2.rds")
 
 # Colorado SPORE
-gse.annot = readRDS(file="data/annotation/GSE114489.rds")
+gse.annot = readRDS(file="reg_annot/GSE114489.rds")
 
 
 # histology grade to binary label
@@ -108,7 +111,7 @@ pcga1.dis.train.inds = list()
 pcga1.dis.valid.inds = list()
 pcga1.dis.test.inds = list()
 for (i in 1:5){
-  s = read.csv(glue("PCGA1/Discovery/splits_{i}.csv"))
+  s = read.csv(glue("gm2025/data/splits/PCA1/Discovery/splits_{i}.csv"))
   pcga1.dis.splits[[i]] = s
   pcga1.dis.train.inds[[i]] = which(pcga1.dis$samples$PCGAID %in% s$train)
   pcga1.dis.valid.inds[[i]] = which(pcga1.dis$samples$PCGAID %in% s$val)
@@ -121,7 +124,7 @@ pcga1.val.train.inds = list()
 pcga1.val.valid.inds = list()
 pcga1.val.test.inds = list()
 for (i in 1:5){
-  s = read.csv(glue("PCGA1/Validation/splits_{i}.csv"))
+  s = read.csv(glue("gm2025/data/splits/PCA1/Validation/splits_{i}.csv"))
   pcga1.val.splits[[i]] = s
   pcga1.val.train.inds[[i]] = which(pcga1.val$samples$PCGAID %in% s$train)
   pcga1.val.valid.inds[[i]] = which(pcga1.val$samples$PCGAID %in% s$val)
@@ -134,7 +137,7 @@ pcga2.train.inds = list()
 pcga2.valid.inds = list()
 pcga2.test.inds = list()
 for (i in 1:5){
-  s = read.csv(glue("PCGA2/splits_{i}.csv"))
+  s = read.csv(glue("gm2025/data/splits/PCA2/splits_{i}.csv"))
   pcga2.splits[[i]] = s
   pcga2.train.inds[[i]] = which(colnames(pcga2) %in% s$train)
   pcga2.valid.inds[[i]] = which(colnames(pcga2) %in% s$val)
@@ -147,7 +150,7 @@ gse.train.inds = list()
 gse.valid.inds = list()
 gse.test.inds = list()
 for (i in 1:5){
-  s = read.csv(glue("GSE/splits_{i}.csv"))
+  s = read.csv(glue("gm2025/data/splits/Colorado/splits_{i}.csv"))
   gse.splits[[i]] = s
   gse.train.inds[[i]] = which(colnames(gse) %in% s$train)
   gse.valid.inds[[i]] = which(colnames(gse) %in% s$val)
@@ -181,8 +184,10 @@ pcga1.val = pcga1.val[genes_common,]
 pcga2 = pcga2[genes_common,]
 gse = gse[genes_common,]
 
+pc = 0.5
+
 # PCA Dataset 1
-Combined_matrix = cbind(cpm(pcga1.dis,log=TRUE), cpm(pcga1.val,log=TRUE))
+Combined_matrix = cbind(cpm(pcga1.dis,log=TRUE,prior.count=pc), cpm(pcga1.val,log=TRUE,prior.count=pc))
 Batch = c(rep(1,ncol(pcga1.dis)),rep(2,ncol(pcga1.val)))
 Adjusted_Combined_matrix = ComBat(dat=Combined_matrix,batch=Batch,ref.batch=1)
 Train.data.ind = which(Batch==1)
@@ -191,14 +196,14 @@ pcga1.dis.logcpm = Adjusted_Combined_matrix[,Train.data.ind]
 pcga1.val.logcpm = Adjusted_Combined_matrix[,Test.data.ind]
 
 # PCA Dataset 2
-Combined_matrix = cbind(cpm(pcga1.dis,log=TRUE), cpm(pcga2,log=TRUE))
+Combined_matrix = cbind(cpm(pcga1.dis,log=TRUE,prior.count=pc), cpm(pcga2,log=TRUE,prior.count=pc))
 Batch = c(rep(1,ncol(pcga1.dis)),rep(2,ncol(pcga2)))
 Adjusted_Combined_matrix = ComBat(dat=Combined_matrix,batch=Batch,ref.batch=1)
 Test.data.ind = which(Batch==2)
 pcga2.logcpm = Adjusted_Combined_matrix[,Test.data.ind]
 
 # Colorado SPORE
-Combined_matrix = cbind(cpm(pcga1.dis,log=TRUE), gse)
+Combined_matrix = cbind(cpm(pcga1.dis,log=TRUE,prior.count=pc), gse)
 Batch = c(rep(1,ncol(pcga1.dis)),rep(2,ncol(gse)))
 Adjusted_Combined_matrix = ComBat(dat=Combined_matrix,batch=Batch,ref.batch=1)
 Test.data.ind = which(Batch==2)
@@ -235,7 +240,7 @@ for (i in 1:5){
   pcga2.ind = pcga2.train.inds[[i]]
   gse.ind = gse.train.inds[[i]]
   
-  print(glue("Calculating fold {i}..."))
+  print(glue("Calculating fold {i-1}..."))
   
   pcga1.dis.design.bx <- model.matrix(~as.factor(pcga1.hist.cont(pcga1.dis.annot$Dysplasia_Grade)[pcga1.dis.ind])+as.factor(as.character(pcga1.dis.annot$Genomic_Smoking_Status[pcga1.dis.ind]))+as.factor(pcga1.dis.annot$dataset[pcga1.dis.ind]))
   pcga1.val.design.bx <- model.matrix(~as.factor(pcga1.hist.cont(pcga1.val.annot$Dysplasia_Grade)[pcga1.val.ind])+as.factor(as.character(pcga1.val.annot$Genomic_Smoking_Status[pcga1.val.ind]))+as.factor(pcga1.val.annot$dataset[pcga1.val.ind]))
@@ -257,7 +262,7 @@ for (i in 1:5){
   fit.bx <- eBayes(fit.bx)
   res.bx <- topTable(fit.bx,coef=2,adjust.method="fdr",n=nrow(combined_data))
 
-  saveRDS(res.bx, glue("dys_genes_{i}.rds"))
+  saveRDS(res.bx, glue("dys_genes_{i-1}.rds"))
 }
 
 # get residuals
@@ -268,7 +273,7 @@ for (i in 1:5){
   pcga2.ind = pcga2.train.inds[[i]]
   gse.ind = gse.train.inds[[i]]
   
-  print(glue("Calculating fold {i}..."))
+  print(glue("Calculating fold {i-1}..."))
   
   pcga1.dis.design.res <- model.matrix(~as.factor(as.character(pcga1.dis.annot$Genomic_Smoking_Status[pcga1.dis.ind]))+as.factor(pcga1.dis.annot$dataset[pcga1.dis.ind]))
   pcga1.val.design.res <- model.matrix(~as.factor(as.character(pcga1.val.annot$Genomic_Smoking_Status[pcga1.val.ind]))+as.factor(pcga1.val.annot$dataset[pcga1.val.ind]))
@@ -290,7 +295,7 @@ for (i in 1:5){
   fit.res <- eBayes(fit.res)
   resid.matrix<-residuals(fit.res, combined_data)
   
-  saveRDS(resid.matrix, glue("dys_resid_{i}_GE.rds"))
+  saveRDS(resid.matrix, glue("dys_resid_{i-1}_GE.rds"))
 }
 
 
@@ -299,7 +304,7 @@ for (i in 1:5){
 ##############################################
 
 for (i in 1:5){
-  res.bx = readRDS(file=glue("dys_genes_{i}.rds"))
+  res.bx = readRDS(file=glue("dys_genes_{i-1}.rds"))
   res.bx.pos = res.bx[res.bx$t>0,]
   res.bx.neg = res.bx[res.bx$t<0,]
   res.bx.pos.top = head(res.bx.pos[order(res.bx.pos$t,decreasing=TRUE),], 100)
@@ -327,25 +332,25 @@ for (i in 1:5){
   pcga2.test = pcga2.logcpm[genes,pcga2.test.inds[[i]]]
   gse.test = gse[genes,gse.test.inds[[i]]]
   
-  saveRDS(pcga1.dis.train, glue("pcga1_dis_train{i}.rds"))
-  saveRDS(pcga1.val.train, glue("pcga1_val_train{i}.rds"))
-  saveRDS(pcga2.train, glue("pcga2_train{i}.rds"))
-  saveRDS(gse.train, glue("gse_train{i}.rds"))
+  saveRDS(pcga1.dis.train, glue("pcga1_dis_train{i-1}.rds"))
+  saveRDS(pcga1.val.train, glue("pcga1_val_train{i-1}.rds"))
+  saveRDS(pcga2.train, glue("pcga2_train{i-1}.rds"))
+  saveRDS(gse.train, glue("gse_train{i-1}.rds"))
   
-  saveRDS(pcga1.dis.valid, glue("pcga1_dis_valid{i}.rds"))
-  saveRDS(pcga1.val.valid, glue("pcga1_val_valid{i}.rds"))
-  saveRDS(pcga2.valid, glue("pcga2_valid{i}.rds"))
-  saveRDS(gse.valid, glue("gse_valid{i}.rds"))
+  saveRDS(pcga1.dis.valid, glue("pcga1_dis_valid{i-1}.rds"))
+  saveRDS(pcga1.val.valid, glue("pcga1_val_valid{i-1}.rds"))
+  saveRDS(pcga2.valid, glue("pcga2_valid{i-1}.rds"))
+  saveRDS(gse.valid, glue("gse_valid{i-1}.rds"))
   
-  saveRDS(pcga1.dis.test, glue("pcga1_dis_test{i}.rds"))
-  saveRDS(pcga1.val.test, glue("pcga1_val_test{i}.rds"))
-  saveRDS(pcga2.test, glue("pcga2_test{i}.rds"))
-  saveRDS(gse.test, glue("gse_test{i}.rds"))
+  saveRDS(pcga1.dis.test, glue("pcga1_dis_test{i-1}.rds"))
+  saveRDS(pcga1.val.test, glue("pcga1_val_test{i-1}.rds"))
+  saveRDS(pcga2.test, glue("pcga2_test{i-1}.rds"))
+  saveRDS(gse.test, glue("gse_test{i-1}.rds"))
   
   # residuals
-  resid = readRDS(file=glue("dys_resid_{i}.rds"))
+  resid = readRDS(file=glue("dys_resid_{i-1}.rds"))
   resid = resid[genes,]
-  saveRDS(resid, glue("dys_resid_{i}_top_genes.rds"))
+  saveRDS(resid, glue("dys_resid_{i-1}_top_genes.rds"))
 }
 
 
