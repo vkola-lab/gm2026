@@ -1,0 +1,63 @@
+,case_id,patient_id,raw_grade_num,raw_grade,grade,label
+0,GSM3142835,20,4,mild dysplasia,dysplasia,1
+1,GSM3142836,21,4,mild dysplasia,dysplasia,1
+2,GSM3142837,23,4,mild dysplasia,dysplasia,1
+3,GSM3142838,22,5,moderate dysplasia,dysplasia,1
+4,GSM3142839,7,5,moderate dysplasia,dysplasia,1
+5,GSM3142840,8,5,moderate dysplasia,dysplasia,1
+6,GSM3142841,9,5,moderate dysplasia,dysplasia,1
+7,GSM3142842,10,5,moderate dysplasia,dysplasia,1
+8,GSM3142843,12,5,moderate dysplasia,dysplasia,1
+9,GSM3142844,15,5,moderate dysplasia,dysplasia,1
+10,GSM3142845,13,5,moderate dysplasia,dysplasia,1
+11,GSM3142846,14,5,moderate dysplasia,dysplasia,1
+12,GSM3142847,18,5,moderate dysplasia,dysplasia,1
+13,GSM3142848,17,5,moderate dysplasia,dysplasia,1
+14,GSM3142849,11,5,moderate dysplasia,dysplasia,1
+15,GSM3142850,19,5,moderate dysplasia,dysplasia,1
+16,GSM3142851,16,5,moderate dysplasia,dysplasia,1
+17,GSM3142852,5,6,severe dysplasia,dysplasia,1
+18,GSM3142853,4,6,severe dysplasia,dysplasia,1
+19,GSM3142855,6,5,moderate dysplasia,dysplasia,1
+20,GSM3142856,3,6,severe dysplasia,dysplasia,1
+21,GSM3142857,1,7,CIS,CIS,1
+22,GSM3142858,52,4,mild dysplasia,dysplasia,1
+23,GSM3142859,43,4,mild dysplasia,dysplasia,1
+24,GSM3142860,44,4,mild dysplasia,dysplasia,1
+25,GSM3142861,45,4,mild dysplasia,dysplasia,1
+26,GSM3142862,46,4,mild dysplasia,dysplasia,1
+27,GSM3142863,42,4,mild dysplasia,dysplasia,1
+28,GSM3142864,41,4,mild dysplasia,dysplasia,1
+29,GSM3142865,36,5,moderate dysplasia,dysplasia,1
+30,GSM3142866,35,5,moderate dysplasia,dysplasia,1
+31,GSM3142867,38,5,moderate dysplasia,dysplasia,1
+32,GSM3142868,37,5,moderate dysplasia,dysplasia,1
+33,GSM3142869,39,5,moderate dysplasia,dysplasia,1
+34,GSM3142870,40,5,moderate dysplasia,dysplasia,1
+35,GSM3142871,34,6,severe dysplasia,dysplasia,1
+36,GSM3142872,33,7,CIS,CIS,1
+37,GSM3142873,31,2,hyperplasia,hyperplasia,0
+38,GSM3142874,32,2,hyperplasia,hyperplasia,0
+39,GSM3142875,28,2,hyperplasia,hyperplasia,0
+40,GSM3142876,30,2,hyperplasia,hyperplasia,0
+41,GSM3142877,24,2,hyperplasia,hyperplasia,0
+42,GSM3142878,26,2,hyperplasia,hyperplasia,0
+43,GSM3142879,27,2,hyperplasia,hyperplasia,0
+44,GSM3142880,25,1,normal,normal,0
+45,GSM3142881,29,2,hyperplasia,hyperplasia,0
+46,GSM3142882,53,1,normal,normal,0
+47,GSM3142883,55,1,normal,normal,0
+48,GSM3142884,54,1,normal,normal,0
+49,GSM3142885,56,1,normal,normal,0
+50,GSM3142886,58,1,normal,normal,0
+51,GSM3142887,60,1,normal,normal,0
+52,GSM3142888,57,1,normal,normal,0
+53,GSM3142889,59,2,hyperplasia,hyperplasia,0
+54,GSM3142890,61,1,normal,normal,0
+55,GSM3142891,62,1,normal,normal,0
+56,GSM3142892,63,1,normal,normal,0
+57,GSM3142893,49,1,normal,normal,0
+58,GSM3142894,50,2,hyperplasia,hyperplasia,0
+59,GSM3142895,47,2,hyperplasia,hyperplasia,0
+60,GSM3142896,51,2,hyperplasia,hyperplasia,0
+61,GSM3142897,48,1,normal,normal,0
