@@ -5,7 +5,7 @@ from torch_geometric.nn import GCNConv, TopKPooling
 
 __all__ = ['forward_hook', 'Clone', 'Add', 'Cat', 'ReLU', 'GELU', 'Sigmoid', 'Dropout', 'BatchNorm2d', 'Linear', 'MaxPool2d',
            'AdaptiveAvgPool1d', 'AdaptiveAvgPool2d', 'AdaptiveAvgPool3d', 'AvgPool1d', 'AvgPool2d', 'TopK_Pooling', 'Conv2d',
-           'Sequential', 'safe_divide', 'einsum', 'Softmax', 'IndexSelect', 'LayerNorm', 'AddEye']
+           'Sequential', 'safe_divide', 'einsum', 'Softmax', 'IndexSelect', 'LayerNorm', 'AddEye', 'FixedZScore']
 
 
 def safe_divide(a, b):
@@ -316,3 +316,23 @@ class GraphConv(GCNConv, RelProp):
 
             R = alpha * activator_relevances - beta * inhibitor_relevances
         return R
+
+
+class FixedZScore(nn.Module):
+    def __init__(self, mean, std, eps: float = 1e-6):
+        super().__init__()
+        mean = torch.as_tensor(mean, dtype=torch.float32)   # [G]
+        std  = torch.as_tensor(std,  dtype=torch.float32).clamp_min(eps)  # [G]
+        # Store with the shape we’ll use for broadcasting over [B, 1, G]
+        self.register_buffer("mean", mean.view(1, 1, -1))   # [1,1,G]
+        self.register_buffer("std",  std.view(1, 1, -1))    # [1,1,G]
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # Accept [B,G] or [B,1,G]; always return [B,1,G]
+        if x.dim() == 2:
+            x = x.unsqueeze(1)              # [B,1,G]
+        elif x.dim() == 3 and x.size(1) == 1:
+            pass                            # already [B,1,G]
+        else:
+            raise ValueError(f"Expected [B,G] or [B,1,G], got {tuple(x.shape)}")
+        return (x - self.mean) / self.std   # broadcast over batch

@@ -391,3 +391,29 @@ class GeneralAttention(nn.Module):
     #     # cam_qkv = rearrange([cam_q, cam_k, cam_v], 'b (qkv n h d) -> qkv b n h d', qkv=3, n=1, h=self.num_heads)
 
     #     return self.qkv.relprop(cam_qkv, **kwargs)
+
+
+class GeneMLP(nn.Module):
+    def __init__(self, input_dim: int, hidden_dim: int = 256, dropout: float = 0.3):
+        super().__init__()
+        self.fc1 = nn.Linear(input_dim, hidden_dim)
+        self.bn1 = nn.LayerNorm(hidden_dim)
+        self.fc2 = nn.Linear(hidden_dim, hidden_dim // 2)
+        self.bn2 = nn.LayerNorm(hidden_dim // 2)
+        self.fc_out = nn.Linear(hidden_dim // 2, 1)   # single logit output
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x):
+        # Expect x shape: [batch_size, input_dim]
+        x = self.fc1(x)
+        x = self.bn1(x)
+        x = F.relu(x)
+        x = self.dropout(x)
+
+        x = self.fc2(x)
+        x = self.bn2(x)
+        x = F.relu(x)
+        x = self.dropout(x)
+
+        logit = self.fc_out(x)  # shape: [batch_size, 1]
+        return logit.squeeze(-1)  # shape: [batch_size]

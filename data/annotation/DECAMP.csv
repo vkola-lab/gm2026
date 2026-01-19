@@ -1,0 +1,71 @@
+,case_id,patient_id,raw_grade,grade,label,WSI,GE
+0,4202-002-67,4202-002,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+1,4202-003-67,4202-003,Mild Dysplasia,dysplasia,1.0,1,1
+2,4202-004-67,4202-004,Normal,normal,0.0,1,1
+3,4202-006-67,4202-006,Squamous Metaplasia,metaplasia,0.0,1,1
+4,4202-011-67,4202-011,Squamous Metaplasia,metaplasia,0.0,1,1
+5,4202-012-67,4202-012,Moderate Dysplasia,dysplasia,1.0,1,1
+6,4202-013-67,4202-013,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+7,4202-030-67,4202-030,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+8,4202-033-67,4202-033,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+9,4438-002-69,4438-002,Normal,normal,0.0,1,1
+10,4438-003-69,4438-003,Goblet Cell Hyperplasia,hyperplasia,0.0,1,1
+11,4438-005-67,4438-005,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+12,4438-007-67,4438-007,Normal,normal,0.0,1,1
+13,4438-011-67,4438-011,Squamous Metaplasia,metaplasia,0.0,1,1
+14,4438-026-67,4438-026,Normal,normal,0.0,1,1
+15,4438-032-67,4438-032,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+16,4438-042-67,4438-042,Normal,normal,0.0,1,1
+17,4438-082-67,4438-082,Normal,normal,0.0,1,1
+18,4714-001-67,4714-001,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+19,4714-018-67,4714-018,Immature Squamous Metaplasia,metaplasia,0.0,1,1
+20,4714-020-67,4714-020,Mild Dysplasia,dysplasia,1.0,1,1
+21,4790-002-67,4790-002,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+22,4790-003-67,4790-003,Immature Squamous Metaplasia,metaplasia,0.0,1,1
+23,4790-004-67,4790-004,Squamous Metaplasia,metaplasia,0.0,1,1
+24,4790-005-67,4790-005,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+25,4790-011-67,4790-011,Mild Dysplasia,dysplasia,1.0,1,1
+26,4790-012-67,4790-012,Moderate Dysplasia,dysplasia,1.0,1,1
+27,4790-013-67,4790-013,Moderate Dysplasia,dysplasia,1.0,1,1
+28,4790-014-67,4790-014,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+29,4790-015-67,4790-015,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+30,4790-016-67,4790-016,Mild Dysplasia,dysplasia,1.0,1,1
+31,4790-021-67,4790-021,Normal,normal,0.0,1,1
+32,4790-022-67,4790-022,Normal,normal,0.0,1,1
+33,4790-026-67,4790-026,Squamous Metaplasia,metaplasia,0.0,1,1
+34,4790-034-67,4790-034,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+35,4791-002-69,4791-002,Squamous Metaplasia,metaplasia,0.0,1,1
+36,4791-007-67,4791-007,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+37,4791-011-67,4791-011,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+38,4793-030-67,4793-030,Squamous Metaplasia,metaplasia,0.0,1,1
+39,4793-038-67,4793-038,Mild Dysplasia,dysplasia,1.0,1,1
+40,4793-050-67,4793-050,Immature Squamous Metaplasia,metaplasia,0.0,1,1
+41,4793-052-67,4793-052,Normal,normal,0.0,1,1
+42,4793-064-67,4793-064,Normal,normal,0.0,1,1
+43,4795-068-67,4795-068,Goblet Cell Hyperplasia,hyperplasia,0.0,1,1
+44,4795-073-67,4795-073,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+45,4795-078-67,4795-078,Normal,normal,0.0,1,1
+46,4795-088-67,4795-088,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+47,4795-102-67,4795-102,Normal,normal,0.0,1,1
+48,4795-106-67,4795-106,Goblet Cell Hyperplasia,hyperplasia,0.0,1,1
+49,4795-111-67,4795-111,Goblet Cell Hyperplasia,hyperplasia,0.0,1,1
+50,4795-127-67,4795-127,Goblet Cell Hyperplasia,hyperplasia,0.0,1,1
+51,4795-128-67,4795-128,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+52,4795-131-67,4795-131,Normal,normal,0.0,1,1
+53,4795-153-67,4795-153,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+54,4795-154-67,4795-154,Goblet Cell Hyperplasia,hyperplasia,0.0,1,1
+55,4795-156-67,4795-156,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+56,4796-005-69,4796-005,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+57,4796-033-67,4796-033,Normal,normal,0.0,1,1
+58,4796-045-67,4796-045,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+59,4796-068-67,4796-068,Mild Dysplasia,dysplasia,1.0,1,1
+60,4796-072-67,4796-072,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+61,4796-077-67,4796-077,Squamous Metaplasia,metaplasia,0.0,1,1
+62,4796-114-67,4796-114,Moderate Dysplasia,dysplasia,1.0,1,1
+63,4796-132-67,4796-132,Normal,normal,0.0,1,1
+64,4796-133-67,4796-133,Squamous Metaplasia,metaplasia,0.0,1,1
+65,4796-143-67,4796-143,Goblet Cell Hyperplasia,hyperplasia,0.0,1,1
+66,4797-012-67,4797-012,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+67,4797-014-67,4797-014,Goblet Cell Hyperplasia,hyperplasia,0.0,1,1
+68,4797-073-67,4797-073,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1
+69,4798-001-67,4798-001,Reserve Cell Hyperplasia,hyperplasia,0.0,1,1

@@ -1,0 +1,123 @@
+,case_id,patient_id,raw_grade,grade,label
+0,GSM828229,1,normal normofluorescent,normal,0
+1,GSM828230,2,normal normofluorescent,normal,0
+2,GSM828231,3,normal normofluorescent,normal,0
+3,GSM828232,4,normal normofluorescent,normal,0
+4,GSM828233,5,normal normofluorescent,normal,0
+5,GSM828234,6,normal normofluorescent,normal,0
+6,GSM828235,7,normal normofluorescent,normal,0
+7,GSM828236,8,normal normofluorescent,normal,0
+8,GSM828237,9,normal normofluorescent,normal,0
+9,GSM828238,10,normal normofluorescent,normal,0
+10,GSM828239,11,normal normofluorescent,normal,0
+11,GSM828240,12,normal normofluorescent,normal,0
+12,GSM828241,13,normal normofluorescent,normal,0
+13,GSM828242,2,normal hypofluorescent,normal,0
+14,GSM828243,14,normal hypofluorescent,normal,0
+15,GSM828244,5,normal hypofluorescent,normal,0
+16,GSM828245,15,normal hypofluorescent,normal,0
+17,GSM828246,16,normal hypofluorescent,normal,0
+18,GSM828247,16,normal hypofluorescent,normal,0
+19,GSM828248,17,normal hypofluorescent,normal,0
+20,GSM828249,18,normal hypofluorescent,normal,0
+21,GSM828250,19,normal hypofluorescent,normal,0
+22,GSM828251,10,normal hypofluorescent,normal,0
+23,GSM828252,20,normal hypofluorescent,normal,0
+24,GSM828253,21,normal hypofluorescent,normal,0
+25,GSM828254,22,normal hypofluorescent,normal,0
+26,GSM828255,13,normal hypofluorescent,normal,0
+27,GSM828256,4,hyperplasia,hyperplasia,0
+28,GSM828257,4,hyperplasia,hyperplasia,0
+29,GSM828258,23,hyperplasia,hyperplasia,0
+30,GSM828259,24,hyperplasia,hyperplasia,0
+31,GSM828260,16,hyperplasia,hyperplasia,0
+32,GSM828261,25,hyperplasia,hyperplasia,0
+33,GSM828262,26,hyperplasia,hyperplasia,0
+34,GSM828263,27,hyperplasia,hyperplasia,0
+35,GSM828264,28,hyperplasia,hyperplasia,0
+36,GSM828265,23,hyperplasia,hyperplasia,0
+37,GSM828266,29,hyperplasia,hyperplasia,0
+38,GSM828267,30,hyperplasia,hyperplasia,0
+39,GSM828268,19,hyperplasia,hyperplasia,0
+40,GSM828269,11,hyperplasia,hyperplasia,0
+41,GSM828270,8,hyperplasia,hyperplasia,0
+42,GSM828271,31,metaplasia,metaplasia,0
+43,GSM828272,31,metaplasia,metaplasia,0
+44,GSM828273,32,metaplasia,metaplasia,0
+45,GSM828274,21,metaplasia,metaplasia,0
+46,GSM828275,33,metaplasia,metaplasia,0
+47,GSM828276,33,metaplasia,metaplasia,0
+48,GSM828277,34,metaplasia,metaplasia,0
+49,GSM828278,35,metaplasia,metaplasia,0
+50,GSM828279,36,metaplasia,metaplasia,0
+51,GSM828280,37,metaplasia,metaplasia,0
+52,GSM828281,22,metaplasia,metaplasia,0
+53,GSM828282,30,metaplasia,metaplasia,0
+54,GSM828283,38,metaplasia,metaplasia,0
+55,GSM828284,39,metaplasia,metaplasia,0
+56,GSM828285,40,metaplasia,metaplasia,0
+57,GSM828286,41,mild dysplasia,dysplasia,1
+58,GSM828287,42,mild dysplasia,dysplasia,1
+59,GSM828288,43,mild dysplasia,dysplasia,1
+60,GSM828289,44,mild dysplasia,dysplasia,1
+61,GSM828290,36,mild dysplasia,dysplasia,1
+62,GSM828291,45,mild dysplasia,dysplasia,1
+63,GSM828292,46,mild dysplasia,dysplasia,1
+64,GSM828293,47,mild dysplasia,dysplasia,1
+65,GSM828294,38,mild dysplasia,dysplasia,1
+66,GSM828295,48,mild dysplasia,dysplasia,1
+67,GSM828296,36,mild dysplasia,dysplasia,1
+68,GSM828297,49,mild dysplasia,dysplasia,1
+69,GSM828298,50,mild dysplasia,dysplasia,1
+70,GSM828299,51,moderate dysplasia,dysplasia,1
+71,GSM828300,46,moderate dysplasia,dysplasia,1
+72,GSM828301,23,moderate dysplasia,dysplasia,1
+73,GSM828302,52,moderate dysplasia,dysplasia,1
+74,GSM828303,44,moderate dysplasia,dysplasia,1
+75,GSM828304,53,moderate dysplasia,dysplasia,1
+76,GSM828305,54,moderate dysplasia,dysplasia,1
+77,GSM828306,54,moderate dysplasia,dysplasia,1
+78,GSM828307,23,moderate dysplasia,dysplasia,1
+79,GSM828308,43,moderate dysplasia,dysplasia,1
+80,GSM828309,55,moderate dysplasia,dysplasia,1
+81,GSM828310,8,moderate dysplasia,dysplasia,1
+82,GSM828311,22,moderate dysplasia,dysplasia,1
+83,GSM828312,56,severe dysplasia,dysplasia,1
+84,GSM828313,57,severe dysplasia,dysplasia,1
+85,GSM828314,51,severe dysplasia,dysplasia,1
+86,GSM828315,58,severe dysplasia,dysplasia,1
+87,GSM828316,58,severe dysplasia,dysplasia,1
+88,GSM828317,52,severe dysplasia,dysplasia,1
+89,GSM828318,59,severe dysplasia,dysplasia,1
+90,GSM828319,29,severe dysplasia,dysplasia,1
+91,GSM828320,60,severe dysplasia,dysplasia,1
+92,GSM828321,61,severe dysplasia,dysplasia,1
+93,GSM828322,8,severe dysplasia,dysplasia,1
+94,GSM828323,60,severe dysplasia,dysplasia,1
+95,GSM828324,62,carcinoma in situ,CIS,1
+96,GSM828325,56,carcinoma in situ,CIS,1
+97,GSM828326,62,carcinoma in situ,CIS,1
+98,GSM828327,62,carcinoma in situ,CIS,1
+99,GSM828328,58,carcinoma in situ,CIS,1
+100,GSM828329,58,carcinoma in situ,CIS,1
+101,GSM828330,58,carcinoma in situ,CIS,1
+102,GSM828331,63,carcinoma in situ,CIS,1
+103,GSM828332,30,carcinoma in situ,CIS,1
+104,GSM828333,6,carcinoma in situ,CIS,1
+105,GSM828334,38,carcinoma in situ,CIS,1
+106,GSM828335,64,carcinoma in situ,CIS,1
+107,GSM828336,65,carcinoma in situ,CIS,1
+108,GSM828337,66,squamous cell carcinoma,SCC,1
+109,GSM828338,67,squamous cell carcinoma,SCC,1
+110,GSM828339,68,squamous cell carcinoma,SCC,1
+111,GSM828340,69,squamous cell carcinoma,SCC,1
+112,GSM828341,64,squamous cell carcinoma,SCC,1
+113,GSM828342,70,squamous cell carcinoma,SCC,1
+114,GSM828343,71,squamous cell carcinoma,SCC,1
+115,GSM828344,72,squamous cell carcinoma,SCC,1
+116,GSM828345,73,squamous cell carcinoma,SCC,1
+117,GSM828346,74,squamous cell carcinoma,SCC,1
+118,GSM828347,75,squamous cell carcinoma,SCC,1
+119,GSM828348,76,squamous cell carcinoma,SCC,1
+120,GSM828349,22,squamous cell carcinoma,SCC,1
+121,GSM828350,77,squamous cell carcinoma,SCC,1

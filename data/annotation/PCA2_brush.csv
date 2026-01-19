@@ -1,0 +1,38 @@
+,case_id,raw_grade,grade,label,WSI,GE
+0,PCGA02_10044_2001586,Moderate Dysplasia,dysplasia,1,0,1
+1,PCGA02_10203_2001611,Normal,normal,0,0,1
+2,PCGA02_10203_2001864,Normal,normal,0,0,1
+3,PCGA02_10301_2001454,Severe Dysplasia,dysplasia,1,0,1
+4,PCGA02_10308_2001373,Severe Dysplasia,dysplasia,1,0,1
+5,PCGA02_10311_2001064,Mild Dysplasia,dysplasia,1,0,1
+6,PCGA02_10311_2001492,Early squamous metaplasia,metaplasia,0,0,1
+7,PCGA02_10312_2001784,Mild Dysplasia,dysplasia,1,0,1
+8,PCGA02_10313_2001801,Moderate Dysplasia,dysplasia,1,0,1
+9,PCGA02_10313_2002052,Moderate Dysplasia,dysplasia,1,0,1
+10,PCGA02_10401_2005158,Basal Cell Hyperplasia,hyperplasia,0,0,1
+11,PCGA02_10401_2005633,Basal Cell Hyperplasia,hyperplasia,0,0,1
+12,PCGA02_10404_2001599,Normal,normal,0,0,1
+13,PCGA02_10404_2004409,Basal Cell Hyperplasia,hyperplasia,0,0,1
+14,PCGA02_10410_2001944,Metaplasia,metaplasia,0,0,1
+15,PCGA02_10411_2001656,Metaplasia,metaplasia,0,0,1
+16,PCGA02_10411_2001932,Metaplasia,metaplasia,0,0,1
+17,PCGA02_10412_2001703,Normal,normal,0,0,1
+18,PCGA02_10412_2002079,Metaplasia,metaplasia,0,0,1
+19,PCGA02_10412_2005101,Normal,normal,0,0,1
+20,PCGA02_10413_2001662,Normal,normal,0,0,1
+21,PCGA02_10413_2001968,Basal Cell Hyperplasia,hyperplasia,0,0,1
+22,PCGA02_10414_2001175,Mild Dysplasia,dysplasia,1,0,1
+23,PCGA02_10414_2001756,Mild Dysplasia,dysplasia,1,0,1
+24,PCGA02_10414_2002150,Normal,normal,0,0,1
+25,PCGA02_10415_2001686,Metaplasia,metaplasia,0,0,1
+26,PCGA02_10415_2002067,Inflammation,normal,0,0,1
+27,PCGA02_10416_2002113,Normal,normal,0,0,1
+28,PCGA02_10417_2002830,Mild Dysplasia,dysplasia,1,0,1
+29,PCGA02_10417_2002831,Mild Dysplasia,dysplasia,1,0,1
+30,PCGA02_10417_2003719,Metaplasia,metaplasia,0,0,1
+31,PCGA02_10418_2002727,Metaplasia,metaplasia,0,0,1
+32,PCGA02_10420_2001721,Basal Cell Hyperplasia,hyperplasia,0,0,1
+33,PCGA02_10420_2001722,Basal Cell Hyperplasia,hyperplasia,0,0,1
+34,PCGA02_10420_2003417,Metaplasia,metaplasia,0,0,1
+35,PCGA02_10421_2002281,Moderate Dysplasia,dysplasia,1,0,1
+36,PCGA02_10422_2002292,Metaplasia,metaplasia,0,0,1
