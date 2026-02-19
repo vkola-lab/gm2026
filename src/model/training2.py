@@ -25,7 +25,7 @@ if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
 from transformer import Transformer
-from dataset.dataset_helper import load_paired_data, read_gene
+from dataset.data_helper import load_paired_data, read_gene
 from utils.weight_init import weight_init
 from utils.helper import (
     EarlyStopping,
@@ -356,7 +356,7 @@ def parse_args() -> argparse.Namespace:
 
     # output
     p.add_argument("--ckpt-root", type=str, default="../ckpt", help="Checkpoint root directory")
-    p.add_argument("--model-name", type=str, default="Flexible_fusion", help="Subdir name under ckpt-root")
+    p.add_argument("--model-name", type=str, default="flexible_fusion", help="Subdir name under ckpt-root")
     p.add_argument("--run-name", type=str, default=None, help="Override con_name; if omitted, build from config")
     p.add_argument("--sort-config-keys", action="store_true", help="Make con_name deterministic by sorting keys")
 

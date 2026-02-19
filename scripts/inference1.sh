@@ -42,3 +42,9 @@ python ../src/model/inference1.py \
 #
 # GE-only inference (runs a single default view with WSI masked):
 # python ../src/model/inference1.py ... --mask-wsi
+#
+# External testing (add --external; --ext-gene-dir for external gene data dir):
+# python ../src/model/inference1.py ... --external --ext-gene-dir "<ext/gene/data/root>"
+#
+# External DECAMP cohort specifically:
+# python ../src/model/inference1.py ... --external --decamp --ext-gene-dir "<ext/gene/data/root>"

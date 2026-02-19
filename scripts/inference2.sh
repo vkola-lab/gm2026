@@ -5,7 +5,7 @@ python ../src/model/inference2.py \
   --cuda-loc 0 \
   --root "<paired/fusion/data/root>" \
   --gene-dir "<gene/data/root>"   $(: e.g. ../../preprocessing/gene/flexible_fusion/csv) \
-  --img-dir "<img/data/root>"    $(: e.g. ../../preprocessing/WSI/img_data/uni) \
+  --img-dir "<img/data/root>"    $(: e.g. ../../preprocessing/WSI/img_data/uni/flexible_fusion) \
   --n-fold 5 \
   --batch-size 4 \
   --acm-steps 2 \
@@ -37,3 +37,13 @@ python ../src/model/inference2.py \
 #
 # GE-only inference (runs a single default view with WSI masked):
 # python ../src/model/inference2.py ... --mask-wsi
+#
+# External testing (--ext-gene-dir and --ext-img-dir can differ from --gene-dir/--img-dir):
+# python ../src/model/inference2.py ... --external \
+#   --ext-gene-dir "<ext/gene/data/root>" \
+#   --ext-img-dir "<ext/img/data/root>"
+#
+# External DECAMP cohort specifically:
+# python ../src/model/inference2.py ... --external --decamp \
+#   --ext-gene-dir "<ext/gene/data/root>" \
+#   --ext-img-dir "<ext/img/data/root>"

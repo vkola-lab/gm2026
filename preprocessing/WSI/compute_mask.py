@@ -50,7 +50,7 @@ def compute_mask(slide_path, out_dir, th_h_l, th_h_u, th_s, th_v):
     binary_mask = binary_mask.compute()
     
     if not os.path.isdir(out_dir):
-        os.mkdir(out_dir)
+        os.makedirs(out_dir)
     
     slide_id = os.path.splitext(os.path.basename(slide_path))[0]
     np.savez_compressed(f'{out_dir}/{slide_id}.npz', binary_mask)

@@ -157,7 +157,7 @@ def main():
     ap.add_argument("--num_workers", default=0, type=int, help="Number of workers for dataloader")
     ap.add_argument("--dataset", default=None, type=str, required=True, help="Glob path to WSI patch folders")
     ap.add_argument("--output", default=None, type=str, required=True, help="Output root (graph folder root)")
-    ap.add_argument("--out-subdir", default=None, type=str, help="Subdirectory (dataset) name under output.")
+    ap.add_argument("--out-subdir", default=None, type=str, required=True, help="Subdirectory (dataset) name under output.")
     ap.add_argument("--tol", type=int, default=1, help="Neighborhood tolerance (|dx|<=tol & |dy|<=tol).")
     ap.add_argument("--precision", choices=["bf16", "fp16", "fp32"], default="bf16",
                     help="AMP precision on GPU (features are saved as float32).")

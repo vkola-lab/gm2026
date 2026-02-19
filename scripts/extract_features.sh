@@ -6,6 +6,7 @@ set -euo pipefail
 # -------------------------
 PATCH_GLOB="<path/to/WSI/patch/folder>*"   # WSI patch folders; each subfolder contains patch images named like x_y.jpeg
 OUT_ROOT="<path/to/output/root>"
+OUT_SUBDIR="<feature-model-name>"           # subdirectory name under output root (e.g. uni, ctrans, simclr); required
 
 # compute parameters
 BATCH_SIZE=128
@@ -27,6 +28,7 @@ export MKL_NUM_THREADS=1
 python ../preprocessing/WSI/extract_features.py \
   --dataset "${PATCH_GLOB}" \
   --output "${OUT_ROOT}" \
+  --out-subdir "${OUT_SUBDIR}" \
   --batch_size ${BATCH_SIZE} \
   --num_workers ${NUM_WORKERS} \
   --precision ${PRECISION} \

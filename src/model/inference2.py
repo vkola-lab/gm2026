@@ -24,7 +24,7 @@ if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
 from transformer import Transformer
-from dataset.dataset_helper import load_paired_data, load_fusion_internal_testing, read_gene
+from dataset.data_helper import load_paired_data, load_fusion_internal_testing, read_gene
 from utils.helper import (
     compute_pos_weight_from_loader,
     get_zscore_stats,
@@ -101,6 +101,16 @@ def infer_one_fold(
     return preds, labels, embs
 
 
+def infer_model_name(mask_gene: bool, mask_wsi: bool) -> str:
+    if mask_gene:
+        if not mask_wsi:
+            return "WSI"
+        raise ValueError("mask_gene=True and mask_wsi=True is not supported.")
+    if mask_wsi:
+        return "GE"
+    return "WSI_GE"
+
+
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser("Inference on the flexible fusion model")
 
@@ -109,14 +119,20 @@ def parse_args() -> argparse.Namespace:
 
     # data
     p.add_argument("--root", type=str, required=True, help="paired/fusion data root")
-    p.add_argument("--gene-dir", type=str, required=True)
-    p.add_argument("--img-dir", type=str, required=True)
+    p.add_argument("--gene-dir", type=str, default=None, help="Gene data dir (internal cohorts; also used for z-score stats)")
+    p.add_argument("--ext-gene-dir", type=str, default=None, help="Gene data dir for external test cohort")
+    p.add_argument("--img-dir", type=str, default=None)
+    p.add_argument("--ext-img-dir", type=str, default=None, help="Img data dir for external test cohort")
     p.add_argument("--n-fold", type=int, default=5)
     p.add_argument("--batch-size", type=int, default=4)
 
     # modalities / masks
     p.add_argument("--mask-gene", action="store_true")
     p.add_argument("--mask-wsi", action="store_true")
+
+    # testing mode
+    p.add_argument("--external", action="store_true", help="Run external testing instead of internal")
+    p.add_argument("--decamp", action="store_true", help="Use DECAMP external test set (requires --external)")
 
     # feature model
     p.add_argument("--feat-model", type=str, default="uni")
@@ -218,22 +234,44 @@ def main() -> None:
     test_loader_wsi_only = None
     test_loader_gene_only = None
 
-    for view_name, m_gene, m_wsi, kind in infer_views:
-        if kind == "paired" and test_loader_paired is None:
-            test_loader_paired = load_paired_data(
-                args.root, args.gene_dir, args.img_dir, args.n_fold, dim, args.batch_size, train=False
-            )
-        elif kind == "single":
-            if view_name == "wsi" and test_loader_wsi_only is None:
-                test_loader_wsi_only = load_fusion_internal_testing(
-                    args.root, args.gene_dir, args.img_dir, args.n_fold, dim, args.batch_size,
-                    wsi=True, ge=False
+    if args.external:
+        # external testing: always use load_paired_data with external=True;
+        # pass None for the modality that is not available in the external cohort
+        for view_name, m_gene, m_wsi, kind in infer_views:
+            if view_name == "both" and test_loader_paired is None:
+                test_loader_paired = load_paired_data(
+                    args.root, args.ext_gene_dir, args.ext_img_dir, args.n_fold, dim, args.batch_size,
+                    train=False, external=True, decamp=args.decamp,
                 )
-            if view_name == "gene" and test_loader_gene_only is None:
-                test_loader_gene_only = load_fusion_internal_testing(
-                    args.root, args.gene_dir, args.img_dir, args.n_fold, dim, args.batch_size,
-                    wsi=False, ge=True
+            elif view_name == "wsi" and test_loader_wsi_only is None:
+                test_loader_wsi_only = load_paired_data(
+                    args.root, None, args.ext_img_dir, args.n_fold, dim, args.batch_size,
+                    train=False, external=True, decamp=args.decamp,
                 )
+            elif view_name == "gene" and test_loader_gene_only is None:
+                test_loader_gene_only = load_paired_data(
+                    args.root, args.ext_gene_dir, None, args.n_fold, dim, args.batch_size,
+                    train=False, external=True, decamp=False,
+                )
+    else:
+        # internal testing: use load_fusion_internal_testing for single-view,
+        # load_paired_data for both-modality view
+        for view_name, m_gene, m_wsi, kind in infer_views:
+            if kind == "paired" and test_loader_paired is None:
+                test_loader_paired = load_paired_data(
+                    args.root, args.gene_dir, args.img_dir, args.n_fold, dim, args.batch_size, train=False
+                )
+            elif kind == "single":
+                if view_name == "wsi" and test_loader_wsi_only is None:
+                    test_loader_wsi_only = load_fusion_internal_testing(
+                        args.root, args.gene_dir, args.img_dir, args.n_fold, dim, args.batch_size,
+                        wsi=True, ge=False
+                    )
+                if view_name == "gene" and test_loader_gene_only is None:
+                    test_loader_gene_only = load_fusion_internal_testing(
+                        args.root, args.gene_dir, args.img_dir, args.n_fold, dim, args.batch_size,
+                        wsi=False, ge=True
+                    )
 
     def get_loader_for_view(view: str):
         if view == "both":
@@ -350,10 +388,14 @@ def main() -> None:
             "model_name": model_name,
         },
     }
-    with open(os.path.join(out_dir, "inference_summary.json"), "w") as f:
+    view_str = infer_model_name(args.mask_gene, args.mask_wsi)
+    test_mode = "external" if args.external else "internal"
+    out_fname = f"inference_summary_flexible_fusion_{test_mode}_{view_str}.json"
+    out_path = os.path.join(out_dir, out_fname)
+    with open(out_path, "w") as f:
         json.dump(to_jsonable(summary), f, indent=2)
 
-    print(f"\n[done] wrote inference summary to: {os.path.join(out_dir, 'inference_summary.json')}")
+    print(f"\n[done] wrote inference summary to: {out_path}")
 
 
 if __name__ == "__main__":

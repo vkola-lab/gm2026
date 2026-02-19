@@ -9,9 +9,9 @@ from icecream import ic
 ic.disable()
 Tensor = Type[torch.Tensor]
 
-from ../utils/layers import *
-from ../utils/blocks import *
-from ../utils/helper import *
+from utils.layers import *
+from utils.blocks import *
+from utils.helper import *
 
 
 

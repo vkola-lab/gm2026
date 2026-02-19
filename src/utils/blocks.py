@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from einops import rearrange
-from layers import *
+from utils.layers import *
 
 
 class GCNBlock(nn.Module):

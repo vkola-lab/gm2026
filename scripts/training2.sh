@@ -18,3 +18,7 @@ python ../src/model/training2.py \
   --weight-decay 0.02 \
   --mdrop 0.3 \
   --sort-config-keys
+
+##### other scenarios #####
+# Set explicit final stochastic masking probs per modality (overrides --mdrop):
+# python ../src/model/training2.py ... --p-ge 0.4 --p-wsi 0.2

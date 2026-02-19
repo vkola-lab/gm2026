@@ -76,7 +76,7 @@ class TileWorker(Process):
                 tmp[tmp>100] = 100 
                 Lab[:,:,i] = tmp
             else:
-                tmp[tmp<-128] = 128 
+                tmp[tmp<-128] = -128
                 tmp[tmp>127] = 127 
                 Lab[:,:,i] = tmp
         tile = self.Lab_to_RGB(Lab)
@@ -367,7 +367,7 @@ def main():
 	parser.add_option('-o', '--output', metavar='NAME', dest='basename', help='base name of output file')
 	parser.add_option('-Q', '--quality', metavar='QUALITY', dest='quality', type='int', default=90, help='JPEG compression quality [90]')
 	parser.add_option('-r', '--viewer', dest='with_viewer', action='store_true', help='generate directory tree with HTML viewer')
-	parser.add_option('-s', '--size', metavar='PIXELS', dest='tile_size', type='int', default=254, help='tile size [254]')
+	parser.add_option('-s', '--size', metavar='PIXELS', dest='tile_size', type='int', default=128, help='tile size')
 	parser.add_option('-m', '--mask_type', metavar='COUNT', dest='mask_type', type='int', default=1, help='when mask is used, keep tile with tissue no less than the theshold (1) or less than the threshold (0)')
 	parser.add_option('-B', '--BinaryMask', metavar='NAME', dest='binary_mask', default=None, help='Binary mask path, can either be a directory (for processing multiple slides) or a specific file (for processing one single slide)')
 	parser.add_option('-R', '--ROIpc', metavar='PIXELS', dest='ROIpc', type='float', default=15, help='To be used with binary mask - minimum percentage of tile covered by tissue')
@@ -383,7 +383,7 @@ def main():
 		parser.error('Missing slide argument')
 	if opts.basename is None:
 		opts.basename = os.path.splitext(os.path.basename(slidepath))[0]
-	if os.path.isdir(opts.binary_mask):
+	if opts.binary_mask is not None and os.path.isdir(opts.binary_mask):
 		mask_dir = True
 	else:
 		mask_dir = False
@@ -411,10 +411,9 @@ def main():
 		if os.path.exists(output):
 			print("Image %s already tiled" % opts.basenameSlide)
 			continue
-		if mask_dir:
-			opts.binary_mask = os.path.join(opts.binary_mask, opts.basenameSlide) + '.npz'
+		slide_mask = os.path.join(opts.binary_mask, opts.basenameSlide) + '.npz' if mask_dir else opts.binary_mask
 		try:
-			DeepZoomStaticTiler(filename, output, opts.format, opts.tile_size, opts.overlap, opts.limit_bounds, opts.quality, opts.workers, opts.with_viewer, opts.basenameSlide, opts.mask_type, opts.ROIpc, ImgExtension, opts.SaveMasks, opts.Mag, opts.normalize, opts.binary_mask).run()
+			DeepZoomStaticTiler(filename, output, opts.format, opts.tile_size, opts.overlap, opts.limit_bounds, opts.quality, opts.workers, opts.with_viewer, opts.basenameSlide, opts.mask_type, opts.ROIpc, ImgExtension, opts.SaveMasks, opts.Mag, opts.normalize, slide_mask).run()
 		except Exception as e:
 			print("Failed to process file %s, error: %s" % (filename, sys.exc_info()[0]))
 			print(e)

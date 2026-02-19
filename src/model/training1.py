@@ -25,7 +25,7 @@ if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
 from transformer import Transformer
-from dataset.dataset_helper import load_paired_data, read_gene
+from dataset.data_helper import load_paired_data, read_gene
 from utils.weight_init import weight_init
 from utils.helper import (
     EarlyStopping,
