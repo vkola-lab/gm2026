@@ -1,5 +1,7 @@
 # Attention-based deep learning for analysis of pathology images and gene expression data in lung squamous premalignant lesions
 
+This work is published in _Genome Medicine_ (https://doi.org/10.1186/s13073-026-01636-8).
+
 ## Introduction
 We propose a missing-data-friendly framework that integrates histologic and transcriptomic data to discriminate dysplastic versus non-dysplastic lesions and enable stratification of early lung lesions. The study leverages H&E whole slide images (WSIs) of endobronchial biopsies and bulk gene expression data (GE) derived from endobronchial biopsies and brushings from six previously published studies and on-going lung precancer atlas efforts obtained from patients at high-risk for lung cancer.
 
